@@ -22,13 +22,10 @@ This is part of my wider learning in coding, data, machine learning and geoscien
 
 At about 08:37 Nepal time on 26 August 2026, roughly 100 million m³ of rock and glacier ice broke away from the north side of the Langtang Lirung massif at about 5,150–5,200 m (estimates vary by study: Roy et al., 2026; Li, H. et al., 2026; Clarke et al., 2026). Seismometers recorded a magnitude 5.2 landslide-classified signal at 08:37 (USGS, 2026a). This project uses that signal as its time reference; the exact moment the failure began cannot be read from it (Guo et al., 2026).
 
-```mermaid
-flowchart LR
-  A["<b>Rock–ice avalanche</b><br/>~5,150–5,200 m<br/>08:37 NPT signal"] --> B["<b>Debris flow</b><br/>forms by ~4,000 m<br/>Lende Khola gorge"]
-  B --> C["<b>Gyirong Port</b><br/>China–Nepal border<br/>08:44 NPT, ~22 km"]
-  C --> D["<b>Water-laden flood</b><br/>Bhote Koshi → Trishuli<br/>gauges stop transmitting"]
-  D --> E["<b>Devghat</b><br/>rise begins 14:30–14:40<br/>~200 km downstream"]
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/media/flow-dark.svg">
+  <img src="docs/media/flow-light.svg" width="820" alt="The cascade: a rock–ice avalanche at about 5,150–5,200 m (08:37 NPT signal) becomes a debris flow by about 4,000 m in the Lende Khola gorge, reaches Gyirong Port on the China–Nepal border at 08:44 NPT after about 22 km, continues as a water-laden flood down the Bhote Koshi and Trishuli as gauges stop transmitting, and reaches Devghat, about 200 km downstream, where the rise begins at 14:30–14:40.">
+</picture>
 
 The falling mass turned into a debris flow that scoured the narrow Lende Khola gorge and reached the border crossing at Gyirong Port about seven minutes later, after roughly 22 km and 3,400 m of descent (Guo et al., 2026). Below Syabrubesi it began dropping its largest rock and continued as a more water-laden flood down the Bhote Koshi and Trishuli (Clarke et al., 2026). River gauges stopped transmitting one after another, so the timing upstream is bracketed rather than measured (Acharya and Paudel, 2026). The rising wave reached the Devghat gauge between 14:30 and 14:40. Xu (2026) attributes this first wave to the debris flow itself, possibly with a quick breach of debris dumped across the river. The barrier lakes formed during the cascade, were mapped on 28 August and only began overflowing that afternoon.
 

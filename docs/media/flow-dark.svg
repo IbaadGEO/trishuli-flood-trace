@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="84" viewBox="0 0 920 84" role="img" aria-label="The cascade: a rock–ice avalanche at about 5,150–5,200 m (08:37 NPT signal) becomes a debris flow by about 4,000 m in the Lende Khola gorge, reaches Gyirong Port on the China–Nepal border at 08:44 NPT after about 22 km, continues as a water-laden flood down the Bhote Koshi and Trishuli as gauges stop transmitting, and reaches Devghat, about 200 km downstream, where the rise begins at 14:30–14:40.">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#9198a1"/></marker></defs>
+<g font-family="-apple-system, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" text-anchor="middle">
+<rect x="1.0" y="1" width="171.6" height="82" rx="8" fill="#161b22" stroke="#3d444d" stroke-width="1.2"/>
+<text x="86.8" y="32.0" font-size="15" font-weight="600" fill="#f0f6fc">Rock–ice avalanche</text>
+<text x="86.8" y="54.0" font-size="13" fill="#9198a1">~5,150–5,200 m</text>
+<text x="86.8" y="72.0" font-size="13" fill="#9198a1">08:37 NPT signal</text>
+<line x1="174.6" y1="42.0" x2="184.6" y2="42.0" stroke="#9198a1" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="187.6" y="1" width="171.6" height="82" rx="8" fill="#161b22" stroke="#3d444d" stroke-width="1.2"/>
+<text x="273.4" y="32.0" font-size="15" font-weight="600" fill="#f0f6fc">Debris flow</text>
+<text x="273.4" y="54.0" font-size="13" fill="#9198a1">forms by ~4,000 m</text>
+<text x="273.4" y="72.0" font-size="13" fill="#9198a1">Lende Khola gorge</text>
+<line x1="361.2" y1="42.0" x2="371.2" y2="42.0" stroke="#9198a1" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="374.2" y="1" width="171.6" height="82" rx="8" fill="#161b22" stroke="#3d444d" stroke-width="1.2"/>
+<text x="460.0" y="32.0" font-size="15" font-weight="600" fill="#f0f6fc">Gyirong Port</text>
+<text x="460.0" y="54.0" font-size="13" fill="#9198a1">China–Nepal border</text>
+<text x="460.0" y="72.0" font-size="13" fill="#9198a1">08:44 NPT, ~22 km</text>
+<line x1="547.8" y1="42.0" x2="557.8" y2="42.0" stroke="#9198a1" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="560.8" y="1" width="171.6" height="82" rx="8" fill="#161b22" stroke="#3d444d" stroke-width="1.2"/>
+<text x="646.6" y="32.0" font-size="15" font-weight="600" fill="#f0f6fc">Water-laden flood</text>
+<text x="646.6" y="54.0" font-size="13" fill="#9198a1">Bhote Koshi → Trishuli</text>
+<text x="646.6" y="72.0" font-size="13" fill="#9198a1">gauges stop transmitting</text>
+<line x1="734.4" y1="42.0" x2="744.4" y2="42.0" stroke="#9198a1" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="747.4" y="1" width="171.6" height="82" rx="8" fill="#161b22" stroke="#d9a53f" stroke-width="2"/>
+<text x="833.2" y="32.0" font-size="15" font-weight="600" fill="#f0f6fc">Devghat</text>
+<text x="833.2" y="54.0" font-size="13" fill="#9198a1">rise begins 14:30–14:40</text>
+<text x="833.2" y="72.0" font-size="13" fill="#9198a1">~200 km downstream</text>
+</g></svg>
