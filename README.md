@@ -2,38 +2,27 @@
 
 # Trishuli Flood Trace
 
-Created and maintained by **[Ibaad Sidik](https://github.com/IbaadGEO)**.
-
 **Tracing the 26 August 2026 Lirung rock–ice avalanche and flood, 200 km from a Himalayan ice face to the plains of Nepal**
 
-[![Live map](https://img.shields.io/badge/live_map-trishuli--flood--trace.vercel.app-1971c2?style=flat-square)](https://trishuli-flood-trace.vercel.app) ![MapLibre GL JS 6.17](https://img.shields.io/badge/MapLibre_GL_JS-6.17-396cb2?style=flat-square) ![Python 3.13](https://img.shields.io/badge/Python-3.13-3776ab?style=flat-square) ![Data: public and cited](https://img.shields.io/badge/data-public_%26_cited-2f9e44?style=flat-square) [![Code: MIT](https://img.shields.io/badge/code-MIT-868e96?style=flat-square)](LICENSE)
+[![Live map](https://img.shields.io/badge/live_map-trishuli--flood--trace.vercel.app-1971c2?style=flat-square)](https://trishuli-flood-trace.vercel.app) ![Data: public and cited](https://img.shields.io/badge/data-public_%26_cited-2f9e44?style=flat-square) [![Code: MIT](https://img.shields.io/badge/code-MIT-868e96?style=flat-square)](LICENSE)
 
-<a href="https://trishuli-flood-trace.vercel.app"><img src="docs/media/map_run.webp" width="820" alt="The 3D map following the flood front from the Lirung massif down the Lende Khola and Bhote Koshi gorges, with event captions"></a>
+<a href="https://trishuli-flood-trace.vercel.app"><img src="docs/media/map_run.webp" width="820" alt="The 3D map following the flood front from the Lirung massif down the Lende Khola and Bhote Koshi gorges to Malekhu, with event captions"></a>
 
 <sub>The live map following the flood front at its 4× playback setting, sped up further here (Lirung massif to Malekhu). Basemap: EOxCloudless 2025, CC BY-NC-SA 4.0.</sub>
 
+| **203&nbsp;km** | **17** | **7** | **6** |
+|:---:|:---:|:---:|:---:|
+| river route | key events | gauges | before/after |
+
+**[Open the live map](https://trishuli-flood-trace.vercel.app)** · [What it shows](#what-the-map-does) · [The event](#the-event) · [Method](#method-at-a-glance) · [Sources](#references)
+
+<sub>By [Ibaad Sidik](https://github.com/IbaadGEO)</sub>
+
 </div>
 
-## About
-
-This is part of my wider learning in coding, data, machine learning and geoscience. It is not a professional or commissioned study. The map uses published, citable public data (satellite mapping, agency reports, gauge records and research papers) and derives its route, arrival estimates and display figures from them. Where sources disagree, the map shows both.
-
-## The event
-
-At about 08:37 Nepal time on 26 August 2026, roughly 100 million m³ of rock and glacier ice broke away from the north side of the Langtang Lirung massif at about 5,150–5,200 m (estimates vary by study: Roy et al., 2026; Li, H. et al., 2026; Clarke et al., 2026). Seismometers recorded a magnitude 5.2 landslide-classified signal at 08:37 (USGS, 2026a). This project uses that signal as its time reference; the exact moment the failure began cannot be read from it (Guo et al., 2026).
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/media/flow-dark.svg">
-  <img src="docs/media/flow-light.svg" width="820" alt="The cascade: a rock–ice avalanche at about 5,150–5,200 m (08:37 NPT signal) becomes a debris flow by about 4,000 m in the Lende Khola gorge, reaches Gyirong Port on the China–Nepal border at 08:44 NPT after about 22 km, continues as a water-laden flood down the Bhote Koshi and Trishuli as gauges stop transmitting, and reaches Devghat, about 200 km downstream, where the rise begins at 14:30–14:40.">
-</picture>
-
-The falling mass turned into a debris flow that scoured the narrow Lende Khola gorge and reached the border crossing at Gyirong Port about seven minutes later, after roughly 22 km and 3,400 m of descent (Guo et al., 2026). Below Syabrubesi it began dropping its largest rock and continued as a more water-laden flood down the Bhote Koshi and Trishuli (Clarke et al., 2026). River gauges stopped transmitting one after another, so the timing upstream is bracketed rather than measured (Acharya and Paudel, 2026). The rising wave reached the Devghat gauge between 14:30 and 14:40. Xu (2026) attributes this first wave to the debris flow itself, possibly with a quick breach of debris dumped across the river. The barrier lakes formed during the cascade, were mapped on 28 August and only began overflowing that afternoon.
-
-By 7 November 2026, 1,459 people were reported dead and 5,285 were still missing in Nepal (The Guardian, 7 November 2026). The figures are provisional.
+On 26 August 2026 about 100 million m³ of rock and glacier ice broke away from the Langtang Lirung massif. It became a debris flow and then a flood that ran 200 km down the Bhote Koshi and Trishuli rivers in Nepal. This map rebuilds when the flood reached each place, using only published, citable evidence, and marks what was observed apart from what is estimated.
 
 ## What the map does
-
-<img src="docs/media/app.jpg" alt="The full app: 3D map with the flood front near Betrawati, an evidence panel on the right, a key-events list and three charts along the bottom">
 
 - **Follows the front** along a 203 km river route in 3D, revealing the satellite-mapped flood extent (UNITAR-UNOSAT, 2026a) by estimated arrival time.
 - **Interpolates timing between evidence windows:** a seismic origin, a border-port camera, and gauge onsets and telemetry losses. The map shows an earliest–latest envelope, and reported times that disagree with the gauges are marked as conflicts with their sources.
@@ -41,11 +30,16 @@ By 7 November 2026, 1,459 people were reported dead and 5,285 were still missing
 - **Steps through 17 key events**, each with a sourced caption, and links them to before/after imagery and published simulations.
 - **Shows what was reported at the time:** a Reporting tab plays as a live feed, adding each news or responder report at the time that version went public, so early guesses about the cause appear as they were made. Times come from archived copies or from records that show no later edits.
 
-<img src="docs/media/reporting.jpg" width="320" alt="The Reporting feed at 13:12 NPT: a status line showing 3 of 6 reports public, a Xinhua report that has just arrived with a note on what was unconfirmed at the time, and the earlier Red Cross field report below it">
+<table>
+<tr>
+<td width="72%"><img src="docs/media/app.jpg" alt="The full app: 3D map with the flood front near Betrawati, an evidence panel on the right, a key-events list and three charts along the bottom"><br><sub>The full app, with the front near Betrawati.</sub></td>
+<td width="28%"><img src="docs/media/reporting.jpg" alt="The Reporting feed at 13:12 NPT: a status line showing 3 of 6 reports public, a Xinhua report that has just arrived with a note on what was unconfirmed at the time, and the earlier Red Cross field report below it"><br><sub>The Reporting feed at 13:12 NPT.</sub></td>
+</tr>
+</table>
 
 ### Charts that move with the timeline
 
-<img src="docs/media/charts.gif" alt="Three charts updating as the flood front advances: estimated progression with evidence windows, the channel elevation profile, and gauge hydrographs from the DHM ten-minute record">
+<img src="docs/media/charts.webp" alt="Three charts updating as the flood front advances: estimated progression with evidence windows, the channel elevation profile, and gauge hydrographs from the DHM ten-minute record">
 
 Left: estimated progression against the evidence windows. Centre: channel elevation profile from the Copernicus GLO-30 DEM (conditioned for display, not a surveyed bed). Right: river stage at six gauges from the Department of Hydrology and Meteorology (DHM) ten-minute record (Acharya and Paudel, 2026). A seventh gauge, Malekhu, comes from the BIPAD portal (NDRRMA, 2026c) and is used for timing only.
 
@@ -79,11 +73,27 @@ Other researchers have modelled the cascade, and the app shows their animations 
 
 <sub>Shown sped up (2×) and converted to animated WebP for this page; the app plays the original files unmodified. Two further full-corridor animations by Park are in the app's "Published simulations" panel.</sub>
 
+## The event
+
+At about 08:37 Nepal time on 26 August 2026, roughly 100 million m³ of rock and glacier ice broke away from the north side of the Langtang Lirung massif at about 5,150–5,200 m (estimates vary by study: Roy et al., 2026; Li, H. et al., 2026; Clarke et al., 2026). Seismometers recorded a magnitude 5.2 landslide-classified signal at 08:37 (USGS, 2026a). This project uses that signal as its time reference; the exact moment the failure began cannot be read from it (Guo et al., 2026).
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/media/flow-dark.svg">
+  <img src="docs/media/flow-light.svg" width="820" alt="The cascade: a rock–ice avalanche at about 5,150–5,200 m (08:37 NPT signal) becomes a debris flow by about 4,000 m in the Lende Khola gorge, reaches Gyirong Port on the China–Nepal border at 08:44 NPT after about 22 km, continues as a water-laden flood down the Bhote Koshi and Trishuli as gauges stop transmitting, and reaches Devghat, about 200 km downstream, where the rise begins at 14:30–14:40.">
+</picture>
+
+The falling mass turned into a debris flow that scoured the narrow Lende Khola gorge and reached the border crossing at Gyirong Port about seven minutes later, after roughly 22 km and 3,400 m of descent (Guo et al., 2026). Below Syabrubesi it began dropping its largest rock and continued as a more water-laden flood down the Bhote Koshi and Trishuli (Clarke et al., 2026). River gauges stopped transmitting one after another, so the timing upstream is bracketed rather than measured (Acharya and Paudel, 2026). The rising wave reached the Devghat gauge between 14:30 and 14:40. Xu (2026) attributes this first wave to the debris flow itself, possibly with a quick breach of debris dumped across the river. The barrier lakes formed during the cascade, were mapped on 28 August and only began overflowing that afternoon.
+
+By 7 November 2026, 1,459 people were reported dead and 5,285 were still missing in Nepal (The Guardian, 7 November 2026). The figures are provisional.
+
 ## Method at a glance
 
-<img src="docs/media/method.svg" alt="Method figure. Left: five stages, from raw observations to evidence anchors, temporal interpolation, uncertainty and 3D visualisation. Right: distance along the river route against time, showing the eight evidence windows coloured by basis, the interpolated arrival line, the earliest to latest envelope and two reports used only as checks, one of which conflicts">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/media/method-dark.svg">
+  <img src="docs/media/method.svg" alt="Method figure. Left: five stages, from raw observations to evidence anchors, temporal interpolation, uncertainty and 3D visualisation. Right: distance along the river route against time, showing the eight evidence windows coloured by basis, the interpolated arrival line, the earliest to latest envelope and two reports used only as checks, one of which conflicts">
+</picture>
 
-**Figure 1. Methodological framework and temporal reconstruction of the 26th August 2026 Langtang Lirung flood.** The workflow illustrates the processing of observational data into evidence anchors, temporal interpolation, uncertainty estimates and 3D visualisation. The time-distance diagram shows eight evidence windows along the reconstructed river route, the interpolated flood arrival trajectory and its earliest-to-latest timing envelope. Two independently reported observations are included as validation checks, including one that conflicts with the reconstructed timing.
+Observations become timed evidence windows along the river route. Arrival is interpolated between them, with an earliest-to-latest envelope. Two independent reports are kept back as checks; one conflicts with the reconstruction.
 
 <sub>Drawn from the project's data by <a href="docs/method_figure.py"><code>docs/method_figure.py</code></a>. Full method and limits: <a href="METHODS.md">METHODS.md</a>.</sub>
 
@@ -108,6 +118,10 @@ The moving marker and the timed footprint are interpolated displays, not a hydra
 
 **Not for emergency use.**
 
+## About this project
+
+This is part of my wider learning in coding, data, machine learning and geoscience. It is not a professional or commissioned study. The map uses published, citable public data (satellite mapping, agency reports, gauge records and research papers) and derives its route, arrival estimates and display figures from them. Where sources disagree, the map shows both.
+
 ## Built with
 
 - **Web:** MapLibre GL JS 6.17 with 3D terrain, sky and fog; plain JavaScript and SVG charts; no build step; hosted on Vercel.
@@ -116,7 +130,18 @@ The moving marker and the timed footprint are interpolated displays, not a hydra
 
 Method, limits and every timing decision: [METHODS.md](METHODS.md) · Evidence anchors: [anchors.csv](anchors.csv) · Full source list with versions and licences: [sources.csv](sources.csv) · Terms per data file: [DATA-LICENCES.md](DATA-LICENCES.md)
 
+## Run it locally
+
+```bash
+python -m http.server 5173 -d web
+```
+
+Open http://localhost:5173. The site is static files with no build step. The data can be rebuilt from the public inputs; the steps are in the [Reproducing](METHODS.md#reproducing) section of the methods.
+
 ## References
+
+<details>
+<summary><b>27 sources</b>: research papers, agency reports, imagery and records</summary>
 
 **Research papers, preprints and reports**
 
@@ -156,13 +181,7 @@ Method, limits and every timing decision: [METHODS.md](METHODS.md) · Evidence a
 
 Accessed 8–9 November 2026. Links, versions and licences for every source are in [sources.csv](sources.csv). Secondary summaries used for cross-checks (Wikipedia timeline; The Guardian, 7 November 2026) are listed there too.
 
-## Run it locally
-
-```bash
-python -m http.server 5173 -d web
-```
-
-Open http://localhost:5173. The site is static files with no build step. The data can be rebuilt from the public inputs; the steps are in the [Reproducing](METHODS.md#reproducing) section of the methods.
+</details>
 
 ## Licence
 
