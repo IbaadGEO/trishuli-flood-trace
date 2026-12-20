@@ -116,11 +116,9 @@ The app shows aggregate figures only and holds no names or personal details of v
 
 The moving marker and the timed footprint are interpolated displays, not a hydraulic or runout model. Between evidence points the front position is interpolated, and each mapped pixel takes the time of its nearest river point. The simulation videos are other researchers' models, credited separately, and play no part in this timing.
 
-**Not for emergency use.**
-
 ## About this project
 
-This is part of my wider learning in coding, data, machine learning and geoscience. It is not a professional or commissioned study. The map uses published, citable public data (satellite mapping, agency reports, gauge records and research papers) and derives its route, arrival estimates and display figures from them. Where sources disagree, the map shows both.
+This is part of my wider learning in coding, data, machine learning and geoscience. The map uses published, citable public data (satellite mapping, agency reports, gauge records and research papers) and derives its route, arrival estimates and display figures from them. Where sources disagree, the map shows both.
 
 ## Built with
 
@@ -182,6 +180,10 @@ Open http://localhost:5173. The site is static files with no build step. The dat
 Accessed 8–9 November 2026. Links, versions and licences for every source are in [sources.csv](sources.csv). Secondary summaries used for cross-checks (Wikipedia timeline; The Guardian, 7 November 2026) are listed there too.
 
 </details>
+
+## Notices
+
+This is a learning project. It is not a professional or commissioned study, not an official product and not built for emergency use.
 
 ## Licence
 

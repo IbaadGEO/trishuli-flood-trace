@@ -598,7 +598,7 @@ $("#overview").innerHTML = `
   <dt>Path</dt><dd>Lende Khola → Bhote Koshi → Trishuli → Narayani, ${kmMax.toFixed(0)} km to Devghat</dd>
   <dt>Districts</dt><dd>Rasuwa, Nuwakot, Dhading, Gorkha, Chitwan (+ Gyirong County, Tibet)</dd>
   <dt>Timing</dt><dd>Rising-wave onset at the Devghat gauge 14:30–14:40, about 6 h after the 08:37 signal; stage peaked 6.57 m at 16:00 (DHM record)</dd></dl>
-  <p class="note">Independent reconstruction for education and understanding. Not an official product and not for emergency use. The moving front and the extent reveal are estimates between reported observations, not measured depth, velocity or a hydraulic simulation.</p></div>
+  <p class="note">The moving front and the extent reveal are estimates between reported observations, not measured depth, velocity or a hydraulic simulation.</p></div>
 <div class="card"><h4>Human impact <span>${ev.totals.asOf}</span></h4><div class="stats">
   <div><b>${ev.totals.deaths}</b><span>deaths reported</span></div><div><b>${ev.totals.missing}</b><span>still missing</span></div><div><b>${ev.totals.houses}</b><span>private buildings affected (RDNA est.)</span></div>
   <div><b>${ev.totals.bridges}</b><span>motorable bridges + 68 trail-bridge spans (RDNA)</span></div><div><b>${ev.totals.roadKm} km</b><span>road damaged (reported)</span></div><div><b id="area">0</b><span>ha revealed so far (display raster) <span class="est">EST. TIMING</span></span></div>
