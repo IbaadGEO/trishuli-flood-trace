@@ -32,7 +32,7 @@ On 26 August 2026 about 100 million m³ of rock and glacier ice broke away from 
 
 <table>
 <tr>
-<td width="72%"><img src="docs/media/app.jpg" alt="The full app: 3D map with the flood front near Betrawati, an evidence panel on the right, a key-events list and three charts along the bottom"><br><sub>The full app, with the front near Betrawati.</sub></td>
+<td width="72%"><img src="docs/media/app.jpg" alt="The full app: 3D map with the flood front near Betrawati, an evidence panel on the right, a key-events list and charts along the bottom"><br><sub>The full app, with the front near Betrawati.</sub></td>
 <td width="28%"><img src="docs/media/reporting.jpg" alt="The Reporting feed at 13:12 NPT: a status line showing 3 of 6 reports public, a Xinhua report that has just arrived with a note on what was unconfirmed at the time, and the earlier Red Cross field report below it"><br><sub>The Reporting feed at 13:12 NPT.</sub></td>
 </tr>
 </table>
@@ -41,7 +41,7 @@ On 26 August 2026 about 100 million m³ of rock and glacier ice broke away from 
 
 <img src="docs/media/charts.webp" alt="Three charts updating as the flood front advances: estimated progression with evidence windows, the channel elevation profile, and gauge hydrographs from the DHM ten-minute record">
 
-Left: estimated progression against the evidence windows. Centre: channel elevation profile from the Copernicus GLO-30 DEM (conditioned for display, not a surveyed bed). Right: river stage at six gauges from the Department of Hydrology and Meteorology (DHM) ten-minute record (Acharya and Paudel, 2026). A seventh gauge, Malekhu, comes from the BIPAD portal (NDRRMA, 2026c) and is used for timing only.
+The app shows one chart at a time, with buttons to switch. Flood progress: estimated progression against the evidence windows. River profile: channel elevation profile from the Copernicus GLO-30 DEM (conditioned for display, not a surveyed bed). River gauges: river stage at six gauges from the Department of Hydrology and Meteorology (DHM) ten-minute record (Acharya and Paudel, 2026). A seventh gauge, Malekhu, comes from the BIPAD portal (NDRRMA, 2026c) and is used for timing only.
 
 ## Before and after
 

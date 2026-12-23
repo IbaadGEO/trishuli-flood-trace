@@ -32,7 +32,6 @@
     </div>
     <button id="follow" class="on" aria-pressed="true" title="Camera follows the flow front during playback">◎ Follow front</button>
     <div class="seg" id="dim" role="group" aria-label="Map dimension"><button data-v="2" aria-pressed="false">2D</button><button data-v="3" class="on" aria-pressed="true">3D</button></div>
-    <span class="pill">Reconstruction · interpolated timing</span>
   </div>
 </header>
 
@@ -56,9 +55,10 @@
     <div class="track"><input id="t" type="range" min="0" max="600" step="1" value="0" aria-label="Time after the 08:37 seismic signal"><div id="ticks"></div></div>
   </div>
   <div class="charts">
-    <figure><figcaption>Estimated progression <em>evidence windows ▬ · report checks ▽ · scenario envelope ─</em></figcaption><svg id="c-front"></svg></figure>
-    <figure><figcaption>Channel elevation profile <em>DEM-derived, conditioned · km along river</em></figcaption><svg id="c-profile"></svg></figure>
-    <figure><figcaption>Gauge hydrographs <em>rise above pre-event level, DHM 10-min record · ✕ = transmission lost</em></figcaption><svg id="c-area" role="img" aria-label="Observed river stage at six gauges on 26 August, as rise above each gauge's pre-event level"></svg></figure>
+    <div class="seg" id="chart-tabs" role="group" aria-label="Chart"><button data-c="c-front" class="on" aria-pressed="true">Flood progress</button><button data-c="c-profile" aria-pressed="false">River profile</button><button data-c="c-area" aria-pressed="false">River gauges</button></div>
+    <figure class="on"><figcaption>Estimated front position. Bars are evidence windows, triangles are report checks, thin lines are the earliest and latest cases.</figcaption><svg id="c-front" role="img" aria-label="Estimated distance of the flood front along the river over time"></svg></figure>
+    <figure><figcaption>Height of the river channel along its length, from the elevation model. Dots are places with timed evidence.</figcaption><svg id="c-profile" role="img" aria-label="Channel elevation from source to Devghat with the flood front marked"></svg></figure>
+    <figure><figcaption>Rise above each gauge's level before the flood, from DHM ten-minute records. ✕ means the gauge stopped sending.</figcaption><svg id="c-area" role="img" aria-label="Observed river stage at six gauges on 26 August, as rise above each gauge's pre-event level"></svg></figure>
   </div>
 </section>
 

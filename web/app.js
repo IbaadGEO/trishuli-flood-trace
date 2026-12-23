@@ -431,7 +431,7 @@ $("#cmp-x").onclick = () => cmp.close();
 for (const d of [cmp, $("#sims")]) d.addEventListener("close", () => d.querySelectorAll("video").forEach((v) => v.pause()));
 $("#sims-x").onclick = () => $("#sims").close();
 function openSims() { toggle(false); $("#sims-text").innerHTML = `<p>${ev.simulations.intro}</p>` + ev.simulations.videos.map(vidHTML).join(""); $("#sims").showModal(); }
-const legend = document.createElement("details"); legend.className = "legend"; legend.open = !matchMedia("(max-width: 900px)").matches;
+const legend = document.createElement("details"); legend.className = "legend"; // starts closed, so the map comes first
 legend.innerHTML = `<summary>Legend</summary>
   <div data-for="always"><i class="lg-dot" style="background:#36c5f0"></i>Estimated progression along the mapped route</div>
   <div data-for="arrival"><i class="lg-box fill" style="background:#b0a89c"></i>Mapped source-zone ground (untimed)</div>
@@ -534,7 +534,7 @@ $("#ev").onclick = (e) => { const li = e.target.closest("li[data-m]"); if (!li) 
 
 // ---------- charts (plain SVG) ----------
 function chart(svg, { xs, ys, xmax, ymax, fill, dots = [], bars = [], lines = [], marks = [], cursor, xfmt, yfmt }) {
-  const W = svg.clientWidth || 300, H = svg.clientHeight || 120, L = 34, B = 16;
+  const W = svg.clientWidth || 300, H = svg.clientHeight || 120, L = 52, B = 20;
   const X = (x) => L + (x / xmax) * (W - L - 6), Y = (y) => H - B - (y / ymax) * (H - B - 6);
   const line = xs.map((x, i) => `${i ? "L" : "M"}${X(x).toFixed(1)},${Y(ys[i]).toFixed(1)}`).join("");
   const ticksY = [0, ymax / 2, ymax].map((v) => `<text x="${L - 4}" y="${Y(v) + 3}" text-anchor="end">${yfmt(v)}</text><line x1="${L}" x2="${W - 6}" y1="${Y(v)}" y2="${Y(v)}" stroke="${css("--line")}"/>`).join("");
@@ -567,9 +567,10 @@ function drawCharts(r) {
 // Observed stage at each gauge, as rise above its own pre-event level (station datums are not comparable)
 const HCOL = { Rasuwagadhi: "#c8432b", Syabrubesi: "#e8873a", Betrawati: "#b07a10", Galchhi: "#2f8f5b", "Kali Khola": "#1c7fb8", Devghat: "#6d3fb3" };
 function hydrograph(svg) {
-  const W = svg.clientWidth || 300, H = svg.clientHeight || 120, L = 30, B = 16, top = 10;
+  const W = svg.clientWidth || 300, H = svg.clientHeight || 120, L = 36, B = 20, top = 10;
+  const cols = W > 640 ? 6 : 3, head = cols === 6 ? 20 : 34; // names sit in their own strip above the lines
   const X0 = toMin("06:00"), X1 = toMin("20:00"), X = (m) => L + ((m - X0) / (X1 - X0)) * (W - L - 6);
-  const Y = (y) => H - B - ((y + 1) / (top + 1)) * (H - B - 6);
+  const Y = (y) => H - B - ((y + 1) / (top + 1)) * (H - B - head);
   const grid = [0, 5, 10].map((v) => `<text x="${L - 4}" y="${Y(v) + 3}" text-anchor="end">${v} m</text><line x1="${L}" x2="${W - 6}" y1="${Y(v)}" y2="${Y(v)}" stroke="${css("--line")}"/>`).join("")
     + ["06:00", "12:00", "18:00"].map((h) => `<text x="${X(toMin(h))}" y="${H - 3}" text-anchor="middle">${h}</text>`).join("");
   const series = gauges.stations.map((s) => {
@@ -578,11 +579,16 @@ function hydrograph(svg) {
     const end = pts.at(-1), lost = s.destroyed ? `<text x="${X(end[0]) + 2}" y="${Y(end[1]) - 3}" fill="${HCOL[s.name]}" font-size="11">✕</text>` : "";
     return `<path d="${d}" fill="none" stroke="${HCOL[s.name]}" stroke-width="1.4"><title>${s.name}</title></path>${lost}`;
   }).join("");
-  const colW = (W - L - 10) / 3;
-  const key = gauges.stations.map((s, i) => `<text x="${L + 4 + (i % 3) * colW}" y="${12 + Math.floor(i / 3) * 12}" fill="${HCOL[s.name]}" font-size="9.5" stroke="${css("--panel")}" stroke-width="3" paint-order="stroke">${s.name}${s.destroyed ? " ✕" : ""}</text>`).join("");
+  const colW = (W - L - 10) / cols;
+  const key = gauges.stations.map((s, i) => `<text x="${L + (i % cols) * colW}" y="${12 + Math.floor(i / cols) * 14}" style="fill:${HCOL[s.name]};font-weight:600">${s.name}${s.destroyed ? " ✕" : ""}</text>`).join("");
   svg.innerHTML = grid + series + key + `<line x1="${X(t)}" x2="${X(t)}" y1="6" y2="${H - B}" stroke="${css("--ink")}" stroke-dasharray="3 2"/>`;
 }
 addEventListener("resize", () => drawCharts(at(t)));
+$("#chart-tabs").onclick = (e) => { const c = e.target.dataset.c; if (!c) return;
+  document.querySelectorAll("#chart-tabs button").forEach((b) => { b.classList.toggle("on", b === e.target); b.setAttribute("aria-pressed", b === e.target); });
+  document.querySelectorAll(".charts figure").forEach((f) => f.classList.toggle("on", !!f.querySelector(`#${c}`)));
+  drawCharts(at(t)); // a hidden chart has no size, so redraw at the real one
+};
 
 // ---------- overview panel ----------
 const src_ = (k) => `<a href="${ev.sources[k].url}" target="_blank" rel="noopener">${ev.sources[k].label}</a>`;
@@ -591,7 +597,7 @@ const D = ev.deathsByDistrict, bmax = Math.max(...D.rows.map((r) => r[1]));
 $("#overview").innerHTML = `
 <div class="card front" id="front-card"></div>
 <button id="sims-btn" class="sims-btn">▶ Published simulations (${ev.simulations.videos.length})<small>Computer models of the cascade by other researchers</small></button>
-<div class="card"><h4>Incident overview <span>Reconstruction</span></h4><dl>
+<div class="card"><h4>Incident overview <span>Reconstruction, interpolated timing</span></h4><dl>
   <dt>Event</dt><dd>Rock-ice avalanche → debris flow → flood</dd>
   <dt>Date</dt><dd>26 Aug 2026; seismic signal 08:37 NPT</dd>
   <dt>Origin</dt><dd>Lirung massif, Langtang NP (~5,200 m)</dd>
