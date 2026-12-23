@@ -130,16 +130,16 @@ map.addSource("anchors", { type: "geojson", data: { type: "FeatureCollection", f
 
 const DMG = ["match", ["get", "d"], "Destroyed", "#c8432b", "Damaged", "#e8873a", "Possibly damaged", "#f1c24b", "#9aa7b0"];
 const LAYERS = [
-  { group: "Base" },
+  { group: "Background" },
   { id: "sat", name: "Satellite basemap", note: "EOxCloudless 2025 Sentinel-2 mosaic (pre-event)", on: true },
-  { id: "hill", name: "Hillshade", on: true },
+  { id: "hill", name: "Terrain shading", on: true },
   ...(s2 ? [
     { id: "s2pre", name: "Sentinel-2 before", note: `Cloud-masked composite, ${span(s2.pre.dates)} · ${Math.round(s2.pre.coverage * 100)}% of corridor`, sw: "#5a7d4a", on: true,
       add: { type: "raster", source: "s2pre", paint: { "raster-fade-duration": 0 } } },
     { id: "s2post", name: "Sentinel-2 after", note: `Cloud-masked composite, ${span(s2.post.dates)} · ${Math.round(s2.post.coverage * 100)}% of corridor`, sw: "#9a7b55", on: true,
       add: { type: "raster", source: "s2post", paint: { "raster-opacity": 0, "raster-fade-duration": 0 } } }] : []),
   { id: "terrain", name: "Terrain (3D)", note: "Mapterhorn (Copernicus GLO-30), 1.2× exaggeration", on: true },
-  { group: "Reconstruction" },
+  { group: "The flood" },
   { id: "river", name: "Flow path", note: "OSM rivers, collapse → Devghat; solid = reached", sw: "#36c5f0", on: true,
     add: { type: "line", source: "river", layout: { "line-join": "round" },
       paint: { "line-color": "#bfefff", "line-width": ["interpolate", ["linear"], ["zoom"], 9, 0.6, 13, 1.2, 16, 2], "line-opacity": 0.6, "line-dasharray": [3, 3] } } },
@@ -163,10 +163,10 @@ const LAYERS = [
   { id: "anchor-labels", name: "Observation labels", on: true,
     add: { type: "symbol", source: "anchors", layout: { "text-field": ["get", "name"], "text-size": 11, "text-offset": [0, 1.2], "text-anchor": "top", "text-font": FONT },
       paint: { "text-color": "#fff", "text-halo-color": "#000", "text-halo-width": 1.2 } } },
-  { group: "Observed · UNOSAT (product 4256)" },
+  { group: "Satellite mapping · UNOSAT 4256" },
   { id: "unosat_extent", name: "Mapped extent outline", note: "Preliminary satellite interpretation (Sentinel-2 + Planet, 26–28 Aug), not field-validated", sw: "#9fd8f5", on: true,
     add: { type: "line", source: "unosat_extent", paint: { "line-color": "#9fd8f5", "line-width": 1, "line-opacity": 0.8 } } },
-  { id: "connector", name: "Source to channel", note: `${meta.connector.m} m gap, not timed`, sw: "#e2483d", on: true,
+  { id: "connector", name: "Collapse to river", note: `${meta.connector.m} m gap, not timed`, sw: "#e2483d", on: true,
     add: { type: "line", source: "connector", paint: { "line-color": "#e2483d", "line-width": 2, "line-dasharray": [1, 1.5] } } },
   { id: "sites", name: "Before / after sites", note: "Click to compare satellite images", sw: "#ffffff", on: true,
     add: { type: "circle", source: "sites", paint: { "circle-radius": 7, "circle-color": "#ffffff", "circle-stroke-width": 3, "circle-stroke-color": "#14212b" } } },
@@ -179,10 +179,10 @@ const LAYERS = [
       paint: { "text-color": "#cfe0ff", "text-halo-color": "#000", "text-halo-width": 1.2 } } },
   { id: "unosat_buildings", name: "Potentially affected buildings", note: "5,048 points in or near mapped impacts; not confirmed damage", sw: "#ff7ab8", on: false,
     add: { type: "circle", source: "unosat_buildings", minzoom: 11, paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 11, 1.5, 16, 5], "circle-color": "#ff7ab8", "circle-stroke-width": 0.5, "circle-stroke-color": "#000" } } },
-  { group: "Observed · DHM / CHWRR gauges" },
+  { group: "River gauges · DHM and CHWRR" },
   { id: "gauges", name: "River gauges", note: "Red = destroyed by the flood", sw: "#2f8f5b", on: true,
     add: { type: "circle", source: "gauges", paint: { "circle-radius": 6, "circle-color": ["match", ["get", "status"], "destroyed", "#c8432b", "#2f8f5b"], "circle-stroke-width": 2, "circle-stroke-color": "#fff" } } },
-  { group: "Observed · Copernicus EMS EMSR927" },
+  { group: "Damage mapping · Copernicus EMSR927" },
   { id: "aois", name: "Mapped areas", note: "Syapru Besi, Timure, Bidur, Phosretar", sw: "#ffffff", on: false,
     add: { type: "line", source: "aois", paint: { "line-color": "#fff", "line-width": 1.2, "line-dasharray": [2, 2] } } },
   { id: "observed", name: "Mapped landslides", note: "Copernicus EMS 'Landslide' features, photo-interpreted; not timed", sw: "#6d3fb3", on: false,
@@ -214,7 +214,7 @@ const opOf = (L) => L.add && L.id !== "s2post" && OPROP[L.add.type]; // s2post o
 const opPct = (L) => Math.round(100 * (map.getPaintProperty(idsOf(L.id)[0], opOf(L)) ?? 1));
 $("#layers").innerHTML = LAYERS.map((L) => L.group ? `<div class="layer"><h5>${L.group}</h5></div>` :
   `<label class="layer"><input type="checkbox" data-id="${L.id}" ${L.on ? "checked" : ""}><span>${L.sw ? `<i class="sw" style="background:${L.sw}"></i>` : ""}${L.name}${L.est ? '<span class="est">EST.</span>' : ""}${L.note ? `<small>${L.note}</small>` : ""}${opOf(L) ? `<span class="op"><input type="range" min="0" max="100" value="${opPct(L)}" data-op="${L.id}" aria-label="${L.name} opacity"><output>${opPct(L)}%</output></span>` : ""}</span></label>`).join("")
-  + `<p class="note">This retrospective reconstruction combines satellite-interpreted impacts with reported observations. The moving marker and the extent reveal are interpolated between the midpoints of evidence windows (gauge onsets and telemetry losses from the DHM record, the USGS origin time, the Gyirong Port camera time); reports such as threshold crossings are used only as checks. They do not represent measured water depth, local flow velocity or a validated hydraulic simulation. Distances start at the OSM route origin, ~0.9 km from the mapped source; the source-to-channel runout (dashed red) is not timed.</p>`;
+  + `<details class="card fold"><summary>How the flood layers were made</summary><p class="note">This retrospective reconstruction combines satellite-interpreted impacts with reported observations. The moving marker and the extent reveal are interpolated between the midpoints of evidence windows (gauge onsets and telemetry losses from the DHM record, the USGS origin time, the Gyirong Port camera time); reports such as threshold crossings are used only as checks. They do not represent measured water depth, local flow velocity or a validated hydraulic simulation. Distances start at the OSM route origin, ~0.9 km from the mapped source; the source-to-channel runout (dashed red) is not timed.</p></details>`;
 $(".tabs").onclick = (e) => { const k = e.target.dataset.tab; if (!k) return;
   document.querySelectorAll(".tabs button").forEach((b) => { b.classList.toggle("on", b === e.target); b.setAttribute("aria-pressed", b === e.target); });
   document.querySelectorAll("#side .tab").forEach((s) => s.classList.toggle("on", s.id === k));
@@ -302,16 +302,18 @@ function followCam(r) {
   cam.p += (camPitch(r) - cam.p) * e(1.5); // ease the 40° -> 58° change after the source gorge
   map.jumpTo({ center: cam.c, bearing: cam.b, pitch: cam.p });
 }
+const HOW = { "seismic origin time": "seismic signal", "impact (surveillance camera)": "seen on the port camera", "telemetry loss": "gauge went silent", "rising-wave onset": "water began to rise" };
 function frontCard(r) {
   const km = r[2] / 1000, done = t >= river.at(-1)[3];
   const v = done ? 0 : ((at(t + 1)[2] - r[2]) / 60) * 3.6; // km/h over the next minute
   const win = (a) => (a.lo === a.hi ? fmt(a.lo) : `${fmt(a.lo)}–${fmt(a.hi)}`);
   const prev = meta.anchors.filter((a) => a.lo <= t).at(-1), next = meta.anchors.find((a) => a.lo > t); // only evidence already in the past is shown as passed
-  $("#front-card").innerHTML = `<h4>Estimated progression <span>${fmt(t)} NPT <span class="est">EST.</span></span></h4><div class="stats">
-    <div><b>${km.toFixed(1)} km</b><span>along route</span></div><div><b>${done ? "–" : Math.round(v)}</b><span>km/h implied average rate</span></div><div><b>${n(r[4])} m</b><span>DEM channel elevation</span></div></div>
-    <p class="note" style="margin:6px 0 0">Envelope at this point: ${fmt(r[5])}–${fmt(r[6])}</p>
-    <dl style="margin-top:6px"><dt>Last evidence</dt><dd>${prev ? `${prev.name}: ${prev.type} (${prev.basis}), ${win(prev)}` : "none yet"}</dd>
-    <dt>Next evidence</dt><dd>${next ? `${next.name} (${next.type}, ${next.basis}, ${win(next)})` : "none: end of route"}</dd></dl>`;
+  const point = (a, none) => (a ? `${a.name}<br>${win(a)}, ${HOW[a.type]} (${a.basis})` : none);
+  $("#front-card").innerHTML = `<h4>Flood front <span>${fmt(t)} NPT <span class="est">EST.</span></span></h4><div class="stats">
+    <div><b>${km.toFixed(1)} km</b><span>from the start</span></div><div><b>${done ? "–" : Math.round(v)} km/h</b><span>average speed</span></div><div><b>${n(r[4])} m</b><span>above sea level</span></div></div>
+    <dl style="margin-top:8px"><dt>Last timed point</dt><dd>${point(prev, "none yet")}</dd>
+    <dt>Next timed point</dt><dd>${point(next, "none, end of route")}</dd></dl>
+    <p class="note" style="margin:8px 0 0">Estimated between timed points, not measured. The front could have been here any time from ${fmt(r[5])} to ${fmt(r[6])}.</p>`;
 }
 
 // During playback the camera, front marker and clock update every frame; the costly redraws
@@ -445,7 +447,7 @@ legend.innerHTML = `<summary>Legend</summary>
   <div data-for="roads"><i class="lg-line" style="border-color:#e8873a"></i>Damaged road</div>
   <div data-for="gauges"><i class="lg-dot" style="background:#c8432b"></i>Gauge destroyed · <i class="lg-dot" style="background:#2f8f5b;margin-left:4px"></i>survived</div>
   <div data-for="sites"><i class="lg-dot" style="background:#fff;box-shadow:0 0 0 2px #14212b"></i>Before / after site (click to compare)</div>
-  <div data-for="connector"><i class="lg-line dash" style="border-color:#e2483d"></i>Source to channel (shortest gap, not timed)</div>
+  <div data-for="connector"><i class="lg-line dash" style="border-color:#e2483d"></i>Collapse to river (shortest gap, not timed)</div>
   <div data-for="detachment lakes"><i class="lg-box fill" style="background:#e2483d"></i>Collapse source · <i class="lg-box fill" style="background:#2f6fd6;margin-left:4px"></i>barrier lake</div>`;
 const corner = document.createElement("div"); corner.className = "corner"; corner.append(...[$(".fade"), legend].filter(Boolean)); $("#map").appendChild(corner); // stacked, never overlapping
 const visible = (id) => id === "always" || ((x) => map.getLayer(x) && map.getLayoutProperty(x, "visibility") !== "none")(idsOf(id)[0]);
@@ -596,8 +598,11 @@ const ems = Object.values(meta.emsCounts).reduce((acc, o) => { for (const [k, v]
 const D = ev.deathsByDistrict, bmax = Math.max(...D.rows.map((r) => r[1]));
 $("#overview").innerHTML = `
 <div class="card front" id="front-card"></div>
+<div class="card"><h4>People <span>${ev.totals.asOf}</span></h4><div class="stats">
+  <div><b>${ev.totals.deaths}</b><span>deaths reported</span></div><div><b>${ev.totals.missing}</b><span>still missing</span></div><div><b>${ev.totals.houses}</b><span>buildings affected (RDNA estimate)</span></div></div>
+  <p class="note">Sources: ${src_("article")}; ${src_("rdna")}; The Guardian, 7 Nov 2026.</p></div>
 <button id="sims-btn" class="sims-btn">▶ Published simulations (${ev.simulations.videos.length})<small>Computer models of the cascade by other researchers</small></button>
-<div class="card"><h4>Incident overview <span>Reconstruction, interpolated timing</span></h4><dl>
+<div class="card"><h4>What happened</h4><dl>
   <dt>Event</dt><dd>Rock-ice avalanche → debris flow → flood</dd>
   <dt>Date</dt><dd>26 Aug 2026; seismic signal 08:37 NPT</dd>
   <dt>Origin</dt><dd>Lirung massif, Langtang NP (~5,200 m)</dd>
@@ -605,11 +610,10 @@ $("#overview").innerHTML = `
   <dt>Districts</dt><dd>Rasuwa, Nuwakot, Dhading, Gorkha, Chitwan (+ Gyirong County, Tibet)</dd>
   <dt>Timing</dt><dd>Rising-wave onset at the Devghat gauge 14:30–14:40, about 6 h after the 08:37 signal; stage peaked 6.57 m at 16:00 (DHM record)</dd></dl>
   <p class="note">The moving front and the extent reveal are estimates between reported observations, not measured depth, velocity or a hydraulic simulation.</p></div>
-<div class="card"><h4>Human impact <span>${ev.totals.asOf}</span></h4><div class="stats">
-  <div><b>${ev.totals.deaths}</b><span>deaths reported</span></div><div><b>${ev.totals.missing}</b><span>still missing</span></div><div><b>${ev.totals.houses}</b><span>private buildings affected (RDNA est.)</span></div>
-  <div><b>${ev.totals.bridges}</b><span>motorable bridges + 68 trail-bridge spans (RDNA)</span></div><div><b>${ev.totals.roadKm} km</b><span>road damaged (reported)</span></div><div><b id="area">0</b><span>ha revealed so far (display raster) <span class="est">EST. TIMING</span></span></div>
-  <div><b>${ev.totals.effects}</b><span>damage and losses (RDNA, Sep)</span></div><div><b>${ev.totals.needs}</b><span>recovery needs (RDNA, Sep)</span></div><div><b>${n(meta.extentHa)}</b><span>ha mapped extent (UNOSAT, preliminary)</span></div></div>
-  <p class="note">Aggregate figures only. Sources: ${src_("article")}; ${src_("rdna")}; The Guardian, 7 Nov 2026.</p></div>
+<div class="card"><h4>Damage and cost <span>RDNA unless stated</span></h4><div class="stats">
+  <div><b>${ev.totals.bridges}</b><span>road bridges, plus 68 trail-bridge spans</span></div><div><b>${ev.totals.roadKm} km</b><span>of road damaged (reported)</span></div><div><b>${ev.totals.effects}</b><span>damage and losses</span></div>
+  <div><b>${ev.totals.needs}</b><span>needed for recovery</span></div><div><b>${n(meta.extentHa)} ha</b><span>mapped by UNOSAT (preliminary)</span></div><div><b><span id="area">0</span> ha</b><span>of that shown so far <span class="est">EST. TIMING</span></span></div></div>
+  <p class="note">Sources: ${src_("article")}; ${src_("rdna")}; ${src_("unosat")}.</p></div>
 <div class="card"><h4>Source collapse <span>ranges across studies</span></h4><dl>
   ${ev.source.rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl>
   <p class="note">${ev.source.precursor} ${ev.source.rain}</p>
@@ -620,14 +624,14 @@ $("#overview").innerHTML = `
 <div class="card"><h4>Building damage <span>Copernicus EMS, 4 areas</span></h4><div class="bars">
   ${["Destroyed", "Damaged", "Possibly damaged"].map((k) => `<div><span>${k}</span><i style="width:${(100 * (ems[k] || 0)) / Math.max(...Object.values(ems))}%;background:${{ Destroyed: "#c8432b", Damaged: "#e8873a", "Possibly damaged": "#f1c24b" }[k] || "#9aa7b0"}"></i><em>${n(ems[k] || 0)}</em></div>`).join("")}
   </div><p class="note">Graded building points within the four EMS mapped areas only, not a corridor-wide count. ${src_("ems")}. UNOSAT separately flags ${n(meta.unosatBuildings)} buildings in or near mapped impacts (exposure, not confirmed damage; ${src_("unosat")}).</p></div>
-<div class="card"><h4>Deaths by reporting district <span>${D.asOf}</span></h4><div class="bars">
+<div class="card"><h4>Deaths by district <span>${D.asOf.split(" (")[0]}</span></h4><div class="bars">
   ${D.rows.map(([d, v]) => `<div><span>${d}</span><i style="width:${(100 * v) / bmax}%"></i><em>${v}</em></div>`).join("")}
   </div><p class="note">Districts where deaths were reported, largely reflecting recovery location rather than where people were lost. Rows total ${n(D.rows.reduce((s, r) => s + r[1], 0))} of 1,451; the remainder died during treatment in Kathmandu. Figures are provisional. ${src_("ndrrma")}.</p></div>
 <div class="card"><h4>Method & sources</h4><p class="note">
   Mapped extent: ${src_("unosat")} (preliminary satellite interpretation, not field-validated). Landslides and building grading: ${src_("ems")}. Timing: DHM gauge brackets (<a href="https://doi.org/10.5281/zenodo.22679444" target="_blank" rel="noopener">Zenodo 22679444</a>; Malekhu from the <a href="https://bipadportal.gov.np/" target="_blank" rel="noopener">BIPAD</a> river record), USGS origin time and the Gyirong Port camera time; ${src_("chwrr")} and ${src_("timeline")} for reports. River path: © OpenStreetMap contributors (ODbL). Terrain: Mapterhorn (Copernicus GLO-30).
   The mapped footprint and the reconstructed timing are both uncertain: the extent is a satellite interpretation, and the timing is interpolated between bracket midpoints of mixed evidence, with an earliest/latest scenario envelope. Full method: <a href="https://github.com/IbaadGEO/trishuli-flood-trace/blob/main/METHODS.md" target="_blank" rel="noopener">METHODS.md</a>.</p></div>`;
 $("#sims-btn").onclick = openSims;
-// keep the panel short: front, overview and impact stay open; the detail cards fold away
+// keep the panel short: front, people and simulations stay open; the detail cards fold away
 [...$("#overview").children].slice(3).forEach((card) => {
   const d = document.createElement("details"), s = document.createElement("summary"), h = card.querySelector("h4");
   d.className = "card fold"; s.append(...h.childNodes); h.remove(); d.append(s, ...card.childNodes); card.replaceWith(d);
@@ -648,7 +652,7 @@ map.on("mousemove", (e) => { tipQ = e; requestAnimationFrame(() => { if (tipQ !=
   const r = river[i], z = map.getTerrain() ? map.queryTerrainElevation(e.lngLat) : null;
   // queryTerrainElevation returns metres above sea level multiplied by the exaggeration
   const elev = z == null ? null : z / map.getTerrain().exaggeration, am = extentMinute(e.lngLat);
-  tip.innerHTML = (elev == null ? "" : `<b>${n(elev)} m</b> · ${n(Math.max(0, elev - r[4]))} m above DEM channel<br>`)
+  tip.innerHTML = (elev == null ? "" : `<b>${n(elev)} m</b> · ${n(Math.max(0, elev - r[4]))} m above the river<br>`)
     + `${(r[2] / 1000).toFixed(1)} km downstream · ${(d / 1000).toFixed(1)} km from channel<br>`
     + (am == null ? `<span class="muted">Outside the mapped affected footprint</span>` : am < 0 ? `<span class="hit">● Mapped affected footprint</span> · source zone, not timed`
       : `<span class="hit">● Mapped affected footprint</span> · est. reached <b>${fmt(am)}</b>${am > t ? " (not yet)" : ""}`)

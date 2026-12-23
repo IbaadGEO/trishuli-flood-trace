@@ -39,7 +39,7 @@ dt { color: var(--muted); }
 dd { margin: 0; }
 .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 .stats b { display: block; font-size: 18px; }
-.stats span { color: var(--muted); font-size: 12px; }
+.stats span { color: var(--muted); font-size: 12px; } .stats b span { color: inherit; font-size: inherit; }
 .bars div { display: grid; grid-template-columns: 120px 1fr 40px; gap: 6px; align-items: center; margin: 3px 0; }
 .bars i { display: block; height: 7px; background: var(--impact); border-radius: 2px; }
 .bars em { font-style: normal; text-align: right; }
@@ -153,6 +153,7 @@ body.no-webgl :is(#side, #bottom, #events, .hdr-right) { display: none; }
 #follow.on { background: var(--water); color: #fff; border-color: var(--water); }
 .card.front { border-color: var(--front); box-shadow: inset 3px 0 0 var(--front); }
 .op { display: flex; align-items: center; gap: 6px; margin-top: 3px; }
+.layer:has(> input:not(:checked)) .op { display: none; }
 .op input { width: 110px; accent-color: var(--water); }
 .op output { font-size: 11px; color: var(--muted); min-width: 32px; }
 .tip { position: absolute; z-index: 3; pointer-events: none; background: rgb(15 22 28 / .92); color: #e8eef2; font-size: 12px; line-height: 1.45; padding: 7px 9px; border-radius: 6px; max-width: 260px; }
