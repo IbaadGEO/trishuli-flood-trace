@@ -6,7 +6,10 @@
 
 [![Live map](https://img.shields.io/badge/live_map-trishuli--flood--trace.vercel.app-c8432b?style=flat-square)](https://trishuli-flood-trace.vercel.app) ![Data: public and cited](https://img.shields.io/badge/data-public_%26_cited-2f9e44?style=flat-square) [![Code: MIT](https://img.shields.io/badge/code-MIT-868e96?style=flat-square)](LICENSE)
 
-<a href="https://trishuli-flood-trace.vercel.app"><img src="docs/media/map_run.webp" width="100%" alt="3D map in seven views, with the estimated flood front moving from the Lirung massif through the Lende Khola and Bhote Koshi gorges to Malekhu, with event captions"></a>
+<a href="https://trishuli-flood-trace.vercel.app"><picture>
+  <source type="image/avif" media="(prefers-reduced-motion: no-preference)" srcset="docs/media/map_run.avif">
+  <img src="docs/media/app.jpg" width="100%" alt="3D map following the estimated flood front from the Lirung massif through the Lende Khola and Bhote Koshi gorges to Malekhu, with event captions and the time below">
+</picture></a>
 
 <sub>Estimated flood front from the Lirung massif to Malekhu.</sub>
 
