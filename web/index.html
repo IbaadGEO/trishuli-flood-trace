@@ -8,7 +8,7 @@
 <meta name="description" content="Interactive 3D reconstruction of the 26 August 2026 Nepal–Tibet debris flow down the Trishuli river, built from satellite mapping, river-gauge records and official reports.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Trishuli Flood Trace">
-<meta property="og:description" content="How the 26 August 2026 debris flow travelled ~200 km from the Lirung massif to Devghat: observed flood extent, gauge records and timeline.">
+<meta property="og:description" content="Arrival times of the 26 August 2026 debris flow and flood along 203 km of river, from the Lirung massif to Devghat, with observed extent and gauge records.">
 <meta property="og:url" content="https://trishuli-flood-trace.vercel.app/">
 <meta property="og:image" content="https://trishuli-flood-trace.vercel.app/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -25,7 +25,7 @@
   <div class="brand"><div><b>Trishuli Flood Trace</b><span>26 Aug 2026 · Rasuwa → Devghat</span></div><small>Created by <a href="https://github.com/IbaadGEO" target="_blank" rel="noopener">Ibaad Sidik</a></small></div>
   <div class="hdr-right">
     <div class="seg" id="views" role="group" aria-label="Map view">
-      <button data-view="story" class="on" aria-pressed="true" title="The flood unfolding: front, path and timing">Story</button>
+      <button data-view="story" class="on" aria-pressed="true" title="Flood front, path and timing">Timeline</button>
       <button data-view="damage" aria-pressed="false" title="Mapped damage: buildings, roads, final extent">Damage</button>
       <button data-view="imagery" aria-pressed="false" title="Before/after satellite imagery">Imagery</button>
       <button data-view="all" aria-pressed="false" title="Every layer">All</button>
@@ -58,7 +58,7 @@
     <div class="seg" id="chart-tabs" role="group" aria-label="Chart"><button data-c="c-front" class="on" aria-pressed="true">Flood progress</button><button data-c="c-profile" aria-pressed="false">River profile</button><button data-c="c-area" aria-pressed="false">River gauges</button></div>
     <figure class="on"><figcaption>Estimated front position. Bars are evidence windows, triangles are report checks, thin lines are the earliest and latest cases.</figcaption><svg id="c-front" role="img" aria-label="Estimated distance of the flood front along the river over time"></svg></figure>
     <figure><figcaption>Height of the river channel along its length, from the elevation model. Dots are places with timed evidence.</figcaption><svg id="c-profile" role="img" aria-label="Channel elevation from source to Devghat with the flood front marked"></svg></figure>
-    <figure><figcaption>Rise above each gauge's level before the flood, from DHM ten-minute records. ✕ means the gauge stopped sending.</figcaption><svg id="c-area" role="img" aria-label="Observed river stage at six gauges on 26 August, as rise above each gauge's pre-event level"></svg></figure>
+    <figure><figcaption>Rise above each gauge's level before the flood, from DHM ten-minute records. ✕ marks the last transmission.</figcaption><svg id="c-area" role="img" aria-label="Observed river stage at six gauges on 26 August, as rise above each gauge's pre-event level"></svg></figure>
   </div>
 </section>
 

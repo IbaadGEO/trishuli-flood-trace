@@ -2,9 +2,9 @@
 
 Trishuli Flood Trace is created and maintained by **Ibaad Sidik**. © 2026 Ibaad Sidik for the original code and project text. Code is licensed under [MIT](LICENSE); third-party material retains the [licences and credits of its sources](DATA-LICENCES.md).
 
-Trishuli Flood Trace is a personal, non-commercial reconstruction of the 26 August 2026 rock-ice avalanche, debris flow and flood that travelled from the Lirung massif (Langtang) down the Lende Khola, Bhote Koshi and Trishuli to the Narayani at Devghat. It uses only public, citable data (see `sources.csv`). It is an **illustrative reconstruction**, not a hydraulic or runout model, and not a validated flood-propagation dataset.
+This project reconstructs the 26 August 2026 rock-ice avalanche, debris flow and flood that travelled from the Lirung massif (Langtang) down the Lende Khola, Bhote Koshi and Trishuli to the Narayani at Devghat. It uses public, citable data (see `sources.csv`). Arrival times are interpolated between observations. The flow itself is not modelled, and the arrival times have not been validated beyond the checks below.
 
-## What is observed and what is constructed
+## Observed and constructed elements
 
 | Element | Status |
 |---|---|
@@ -25,7 +25,7 @@ Trishuli Flood Trace is a personal, non-commercial reconstruction of the 26 Augu
 
 All times are minutes after the 08:37 NPT seismic signal. That signal is a **time reference**, not the measured start of the failure: Guo et al. (2026) caution that neither the catalogue time nor the waveform can be equated with physical initiation.
 
-Each piece of evidence is a time **window** (`anchors.csv`), typed by what it actually constrains. The `basis` column says how strong it is (observed, reported, inferred or assumed) and `bound_reason` says why the bounds sit where they do:
+Each piece of evidence is a time **window** (`anchors.csv`), typed by what it actually constrains. The `basis` column gives its strength (observed, reported, inferred or assumed) and `bound_reason` gives the reason for each limit:
 
 | Evidence type | Basis | Meaning |
 |---|---|---|
@@ -71,9 +71,9 @@ Copernicus GLO-30 DEM via Mapterhorn tiles (sampled on a zoom-12 grid, ~34 m pix
 - Gaps in "after" show the 2025 EOxCloudless basemap, which is pre-event.
 - `imagery.py` now writes the Sentinel-2 scene IDs used and its processing parameters to `s2.json`. The published composite was made before this change, so its scene IDs are not yet recorded; they will be on the next imagery run. Per-pixel observation counts are not exported.
 
-## Reporting at the time
+## Reports published during the flood
 
-The Reporting tab shows what news outlets and responders were publishing as the flood unfolded (`web/data/reporting.json`). Each card appears at the time that **version** became public, not the time of the events it describes. Live news pages were revised all day as tolls rose, so every summary is taken from an Internet Archive capture, or from a record that shows it was not edited afterwards (the IFRC field report, whose created and last-updated times are identical). The time comes from the timestamp printed in that capture, or from its page metadata, and the capture time is an upper bound. Explanations later shown to be wrong (for example a glacial lake outburst) are labelled "unconfirmed at the time" rather than removed. Reports published after 18:43 are kept in a separate "Later coverage" list. Broadcast clips are not included because no on-air times could be verified, and gaps are left empty rather than filled in. The tab plays as a live feed: a status line gives the feed time and the wait until the next report, and each card shows how long ago it was published.
+The Reporting tab shows reports that news outlets and responders published during the flood (`web/data/reporting.json`). Each card appears at the time that **version** became public, not the time of the events it describes. News pages were revised through the day, so every summary is taken from an Internet Archive capture, or from a record that shows it was not edited afterwards (the IFRC field report, whose created and last-updated times are identical). The time comes from the timestamp printed in that capture, or from its page metadata, and the capture time is an upper bound. Explanations later shown to be wrong (for example a glacial lake outburst) are labelled "unconfirmed at the time" rather than removed. Reports published after 18:43 are kept in a separate "Later coverage" list. Broadcast clips are not included because no on-air times could be verified, and gaps are left empty. A status line gives the feed time and the wait until the next report, and each card shows how long ago it was published.
 
 ## Reproducing
 

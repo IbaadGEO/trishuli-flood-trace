@@ -19,9 +19,9 @@ n_obs = {b: sum(a["basis"] == b for a in anchors) for b in BASIS}
 
 STAGES = [
     ("Raw observations", "USGS seismic signal, Gyirong Port camera, DHM ten-minute gauge records, UNOSAT and Copernicus EMS satellite mapping, OSM river network, GLO-30 DEM."),
-    ("Evidence anchors", f"{len(anchors)} time windows placed on a {KM:.0f} km river route, each classed as observed, reported, inferred or assumed. {len(checks)} further reports are kept back as checks and never fitted."),
+    ("Evidence anchors", f"{len(anchors)} time windows placed on a {KM:.0f} km river route, each classed as observed, reported, inferred or assumed. {len(checks)} further reports are used only as checks."),
     ("Temporal interpolation", "Window midpoints are interpolated piecewise-linearly against route distance, giving an arrival minute at every 40 m route point."),
-    ("Uncertainty", "Interpolating the earliest and latest bounds in the same way gives a scenario envelope. It is not a statistical confidence interval."),
+    ("Uncertainty", "Interpolating the earliest and latest bounds in the same way gives a scenario envelope. This is a range, not a confidence interval."),
     ("3D visualisation", "Each pixel (about 34 m) of the satellite-mapped extent takes the minute of its nearest route point and is revealed at that time on 3D terrain."),
 ]
 

@@ -278,7 +278,7 @@
   {
    "m": 0,
    "title": "The collapse",
-   "text": "Roughly 100 million m³ of rock and glacier ice breaks off the Lirung massif at ~5,150–5,200 m and drops ~1.2–1.4 km into the valley (figures differ between studies). Seismometers record a landslide-classified signal at 08:37, which the map uses as its time reference; the exact moment the failure began cannot be read from it.",
+   "text": "About 100 million m³ of rock and glacier ice detaches from the Lirung massif at ~5,150–5,200 m and drops ~1.2–1.4 km into the valley (figures differ between studies). Seismometers record a landslide-classified signal at 08:37, which the map uses as its time reference; the exact moment the failure began cannot be read from it.",
    "srcs": [
     "jms",
     "jisrs",
@@ -297,8 +297,8 @@
   },
   {
    "m": 7,
-   "title": "The border crossing is hit",
-   "text": "The port's surveillance camera shows it reaching the China–Nepal border about seven minutes after the 08:37 signal, at Gyirong Port, a busy crossing for traders and pilgrims. At the confluence it surges about 2 km upstream into China.",
+   "title": "Arrival at Gyirong Port",
+   "text": "The port's surveillance camera records the flow at the China–Nepal border about seven minutes after the 08:37 signal. At the confluence, part of it moves about 2 km up the side valley into China.",
    "srcs": [
     "guo",
     "wwa"
@@ -306,8 +306,8 @@
   },
   {
    "m": 12,
-   "title": "Almost no warning downstream",
-   "text": "The flow enters Nepal through Timure and Syabrubesi. Xu (2026) attributes this first wave to the debris flow itself, possibly with a quick breach of debris it dumped across the river; the barrier lakes mapped on 28 August only began overflowing that afternoon. Below Syabrubesi it drops its largest boulders and becomes a more water-laden flood. River gauges stop transmitting one after another, so the timing here is bracketed rather than measured.",
+   "title": "Upper valley gauges stop transmitting",
+   "text": "The flow enters Nepal through Timure and Syabrubesi. Xu (2026) attributes this first wave to the debris flow itself, possibly with a quick breach of debris it dumped across the river; the barrier lakes mapped on 28 August only began overflowing that afternoon. Below Syabrubesi it deposits its largest boulders and becomes a more dilute flood. Arrival times here are bracketed by the last gauge transmissions.",
    "srcs": [
     "xu",
     "wwa",
@@ -316,8 +316,8 @@
   },
   {
    "m": 38,
-   "title": "Warnings go out",
-   "text": "From 09:05 emergency SMS warnings go out to six districts along the river: about 678,000 messages by 09:14 (CHWRR).",
+   "title": "SMS warnings",
+   "text": "About 678,000 emergency SMS messages are sent to six districts along the river between 09:05 and 09:14 (CHWRR).",
    "srcs": [
     "chwrr",
     "rdna"
@@ -325,8 +325,8 @@
   },
   {
    "m": 43,
-   "title": "Down the Trishuli",
-   "text": "Around Betrawati, hydropower projects, bridges and the riverside road are damaged or swept away.",
+   "title": "Damage around Betrawati",
+   "text": "Hydropower projects, bridges and the riverside road are damaged or destroyed around Betrawati.",
    "srcs": [
     "wwa",
     "rdna"
@@ -334,8 +334,8 @@
   },
   {
    "m": 110,
-   "title": "A long, slower surge",
-   "text": "Lower down the valley is wider and the flood wave travels more slowly, giving authorities time to warn towns further downstream.",
+   "title": "Lower Trishuli",
+   "text": "The valley widens and the flood wave slows, which leaves more time for warnings to towns downstream.",
    "srcs": [
     "zenodo",
     "chwrr"
@@ -360,7 +360,7 @@
   },
   {
    "m": 353,
-   "title": "Reaching the plains",
+   "title": "Arrival at Devghat",
    "text": "The rising wave reaches the Devghat gauge between 14:30 and 14:40 in the instrument record (reports give other times). The stage peaks at 6.57 m at 16:00, below the warning level, then falls.",
    "srcs": [
     "zenodo",
@@ -369,8 +369,8 @@
   },
   {
    "m": 470,
-   "title": "What the map shows now",
-   "text": "The shaded area is the satellite-mapped extent from the following days, revealed by estimated arrival time. Scrub the timeline or click a key event to revisit any moment.",
+   "title": "Mapped extent",
+   "text": "The shaded area is the satellite-mapped extent from the following days, revealed by estimated arrival time. Move the timeline or select an event to change the time.",
    "srcs": [
     "unosat"
    ]
@@ -608,7 +608,7 @@
   },
   "timure": {
    "seen": "The riverside buildings at the Rasuwagadhi–Timure confluence are gone, and grey flood deposits fill a much wider channel.",
-   "why": "Here part of the flow surged about 2 km up the side valley into China, a sign it still carried great momentum at the confluence (Guo et al.; WWA). That backflow is documented but not reconstructed on this map. Copernicus EMS graded 372 building points in its Timure mapping area as destroyed, and the Rasuwagadhi gauge stopped reporting after 08:40.",
+   "why": "Here part of the flow surged about 2 km up the side valley into China, which indicates high momentum at the confluence (Guo et al.; WWA). That backflow is documented but not reconstructed on this map. Copernicus EMS graded 372 building points in its Timure mapping area as destroyed, and the Rasuwagadhi gauge stopped reporting after 08:40.",
    "srcs": [
     "guo",
     "wwa",
@@ -635,7 +635,7 @@
   },
   "syabrubesi": {
    "seen": "Grey flood deposits now cover the low ground at the river junction where the bazaar stood, and the channel is much wider; buildings higher on the slope remain.",
-   "why": "WWA's narrative describes waves of 10 m to almost 100 m (a description, not a measurement) tearing through Rasuwagadhi, Timure and Syabrubesi, and the flood beginning to drop its largest rock south of Syabrubesi. Copernicus EMS graded 323 building points here as destroyed; the Syabrubesi gauge stopped reporting after 08:50.",
+   "why": "WWA's narrative describes waves of 10 m to almost 100 m (a description, not a measurement) at Rasuwagadhi, Timure and Syabrubesi, and the flood beginning to drop its largest rock south of Syabrubesi. Copernicus EMS graded 323 building points here as destroyed; the Syabrubesi gauge stopped reporting after 08:50.",
    "srcs": [
     "wwa",
     "ems",
@@ -673,7 +673,7 @@
   }
  },
  "simulations": {
-  "intro": "Published computer simulations of the cascade by other researchers, shown with their authors' own caveats. They are models, not footage, and their timings are independent of this map's evidence-based timeline: neither confirms the other. Each clip shows one run its authors selected; other parameter choices change the timing.",
+  "intro": "Simulations of the cascade by two other research groups, with the authors' caveats. They were not used for this map's arrival times. Each clip shows one run its authors selected; other parameter choices change the timing.",
   "videos": [
    {
     "kind": "Model scenario, not footage",

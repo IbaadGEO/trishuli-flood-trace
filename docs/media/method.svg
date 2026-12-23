@@ -13,8 +13,8 @@
 <text x="66" y="177" font-size="15" font-weight="700">Evidence anchors</text>
 <text x="34" y="202" fill="#5a656b">8 time windows placed on a 203 km river route,</text>
 <text x="34" y="219" fill="#5a656b">each classed as observed, reported, inferred or</text>
-<text x="34" y="236" fill="#5a656b">assumed. 2 further reports are kept back as checks</text>
-<text x="34" y="253" fill="#5a656b">and never fitted.</text>
+<text x="34" y="236" fill="#5a656b">assumed. 2 further reports are used only as</text>
+<text x="34" y="253" fill="#5a656b">checks.</text>
 <line x1="179.0" y1="262" x2="179.0" y2="272" stroke="#5a656b" stroke-width="1.5" marker-end="url(#a)"/>
 <rect x="20" y="276" width="318" height="112" rx="8" fill="#fff" stroke="#dcd9d2"/>
 <circle cx="44" cy="300" r="12" fill="#1c262c"/><text x="44" y="305" text-anchor="middle" fill="#faf9f6" font-weight="700">3</text>
@@ -27,8 +27,8 @@
 <circle cx="44" cy="428" r="12" fill="#1c262c"/><text x="44" y="433" text-anchor="middle" fill="#faf9f6" font-weight="700">4</text>
 <text x="66" y="433" font-size="15" font-weight="700">Uncertainty</text>
 <text x="34" y="458" fill="#5a656b">Interpolating the earliest and latest bounds in</text>
-<text x="34" y="475" fill="#5a656b">the same way gives a scenario envelope. It is not</text>
-<text x="34" y="492" fill="#5a656b">a statistical confidence interval.</text>
+<text x="34" y="475" fill="#5a656b">the same way gives a scenario envelope. This is a</text>
+<text x="34" y="492" fill="#5a656b">range, not a confidence interval.</text>
 <line x1="179.0" y1="518" x2="179.0" y2="528" stroke="#5a656b" stroke-width="1.5" marker-end="url(#a)"/>
 <rect x="20" y="532" width="318" height="112" rx="8" fill="#fff" stroke="#dcd9d2"/>
 <circle cx="44" cy="556" r="12" fill="#1c262c"/><text x="44" y="561" text-anchor="middle" fill="#faf9f6" font-weight="700">5</text>

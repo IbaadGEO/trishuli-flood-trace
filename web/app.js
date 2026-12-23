@@ -214,7 +214,7 @@ const opOf = (L) => L.add && L.id !== "s2post" && OPROP[L.add.type]; // s2post o
 const opPct = (L) => Math.round(100 * (map.getPaintProperty(idsOf(L.id)[0], opOf(L)) ?? 1));
 $("#layers").innerHTML = LAYERS.map((L) => L.group ? `<div class="layer"><h5>${L.group}</h5></div>` :
   `<label class="layer"><input type="checkbox" data-id="${L.id}" ${L.on ? "checked" : ""}><span>${L.sw ? `<i class="sw" style="background:${L.sw}"></i>` : ""}${L.name}${L.est ? '<span class="est">EST.</span>' : ""}${L.note ? `<small>${L.note}</small>` : ""}${opOf(L) ? `<span class="op"><input type="range" min="0" max="100" value="${opPct(L)}" data-op="${L.id}" aria-label="${L.name} opacity"><output>${opPct(L)}%</output></span>` : ""}</span></label>`).join("")
-  + `<details class="card fold"><summary>How the flood layers were made</summary><p class="note">This retrospective reconstruction combines satellite-interpreted impacts with reported observations. The moving marker and the extent reveal are interpolated between the midpoints of evidence windows (gauge onsets and telemetry losses from the DHM record, the USGS origin time, the Gyirong Port camera time); reports such as threshold crossings are used only as checks. They do not represent measured water depth, local flow velocity or a validated hydraulic simulation. Distances start at the OSM route origin, ~0.9 km from the mapped source; the source-to-channel runout (dashed red) is not timed.</p></details>`;
+  + `<details class="card fold"><summary>How the flood layers are timed</summary><p class="note">The moving marker and the extent reveal are interpolated between the midpoints of evidence windows (gauge onsets and telemetry losses from the DHM record, the USGS origin time, the Gyirong Port camera time); reports such as threshold crossings are used only as checks. Water depth, flow velocity and hydraulics are not modelled. Distances start at the OSM route origin, ~0.9 km from the mapped source; the source-to-channel runout (dashed red) is not timed.</p></details>`;
 $(".tabs").onclick = (e) => { const k = e.target.dataset.tab; if (!k) return;
   document.querySelectorAll(".tabs button").forEach((b) => { b.classList.toggle("on", b === e.target); b.setAttribute("aria-pressed", b === e.target); });
   document.querySelectorAll("#side .tab").forEach((s) => s.classList.toggle("on", s.id === k));
@@ -302,7 +302,7 @@ function followCam(r) {
   cam.p += (camPitch(r) - cam.p) * e(1.5); // ease the 40° -> 58° change after the source gorge
   map.jumpTo({ center: cam.c, bearing: cam.b, pitch: cam.p });
 }
-const HOW = { "seismic origin time": "seismic signal", "impact (surveillance camera)": "seen on the port camera", "telemetry loss": "gauge went silent", "rising-wave onset": "water began to rise" };
+const HOW = { "seismic origin time": "seismic signal", "impact (surveillance camera)": "port camera", "telemetry loss": "gauge stopped transmitting", "rising-wave onset": "gauge rise" };
 function frontCard(r) {
   const km = r[2] / 1000, done = t >= river.at(-1)[3];
   const v = done ? 0 : ((at(t + 1)[2] - r[2]) / 60) * 3.6; // km/h over the next minute
@@ -313,7 +313,7 @@ function frontCard(r) {
     <div><b>${km.toFixed(1)} km</b><span>from the start</span></div><div><b>${done ? "–" : Math.round(v)} km/h</b><span>average speed</span></div><div><b>${n(r[4])} m</b><span>above sea level</span></div></div>
     <dl style="margin-top:8px"><dt>Last timed point</dt><dd>${point(prev, "none yet")}</dd>
     <dt>Next timed point</dt><dd>${point(next, "none, end of route")}</dd></dl>
-    <p class="note" style="margin:8px 0 0">Estimated between timed points, not measured. The front could have been here any time from ${fmt(r[5])} to ${fmt(r[6])}.</p>`;
+    <p class="note" style="margin:8px 0 0">Interpolated between timed points. Earliest ${fmt(r[5])}, latest ${fmt(r[6])}.</p>`;
 }
 
 // During playback the camera, front marker and clock update every frame; the costly redraws
@@ -601,18 +601,18 @@ $("#overview").innerHTML = `
 <div class="card"><h4>People <span>${ev.totals.asOf}</span></h4><div class="stats">
   <div><b>${ev.totals.deaths}</b><span>deaths reported</span></div><div><b>${ev.totals.missing}</b><span>still missing</span></div><div><b>${ev.totals.houses}</b><span>buildings affected (RDNA estimate)</span></div></div>
   <p class="note">Sources: ${src_("article")}; ${src_("rdna")}; The Guardian, 7 Nov 2026.</p></div>
-<button id="sims-btn" class="sims-btn">▶ Published simulations (${ev.simulations.videos.length})<small>Computer models of the cascade by other researchers</small></button>
-<div class="card"><h4>What happened</h4><dl>
+<button id="sims-btn" class="sims-btn">▶ Published simulations (${ev.simulations.videos.length})<small>Models of the cascade by other research groups</small></button>
+<div class="card"><h4>Event summary</h4><dl>
   <dt>Event</dt><dd>Rock-ice avalanche → debris flow → flood</dd>
   <dt>Date</dt><dd>26 Aug 2026; seismic signal 08:37 NPT</dd>
   <dt>Origin</dt><dd>Lirung massif, Langtang NP (~5,200 m)</dd>
   <dt>Path</dt><dd>Lende Khola → Bhote Koshi → Trishuli → Narayani, ${kmMax.toFixed(0)} km to Devghat</dd>
   <dt>Districts</dt><dd>Rasuwa, Nuwakot, Dhading, Gorkha, Chitwan (+ Gyirong County, Tibet)</dd>
   <dt>Timing</dt><dd>Rising-wave onset at the Devghat gauge 14:30–14:40, about 6 h after the 08:37 signal; stage peaked 6.57 m at 16:00 (DHM record)</dd></dl>
-  <p class="note">The moving front and the extent reveal are estimates between reported observations, not measured depth, velocity or a hydraulic simulation.</p></div>
+  <p class="note">The front and the timed extent are interpolated between observations. Depth and velocity are not modelled.</p></div>
 <div class="card"><h4>Damage and cost <span>RDNA unless stated</span></h4><div class="stats">
   <div><b>${ev.totals.bridges}</b><span>road bridges, plus 68 trail-bridge spans</span></div><div><b>${ev.totals.roadKm} km</b><span>of road damaged (reported)</span></div><div><b>${ev.totals.effects}</b><span>damage and losses</span></div>
-  <div><b>${ev.totals.needs}</b><span>needed for recovery</span></div><div><b>${n(meta.extentHa)} ha</b><span>mapped by UNOSAT (preliminary)</span></div><div><b><span id="area">0</span> ha</b><span>of that shown so far <span class="est">EST. TIMING</span></span></div></div>
+  <div><b>${ev.totals.needs}</b><span>needed for recovery</span></div><div><b>${n(meta.extentHa)} ha</b><span>mapped by UNOSAT (preliminary)</span></div><div><b><span id="area">0</span> ha</b><span>of that reached at this time <span class="est">EST. TIMING</span></span></div></div>
   <p class="note">Sources: ${src_("article")}; ${src_("rdna")}; ${src_("unosat")}.</p></div>
 <div class="card"><h4>Source collapse <span>ranges across studies</span></h4><dl>
   ${ev.source.rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl>

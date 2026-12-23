@@ -40,7 +40,7 @@ def draw(meta, c):
     xs, ys = (";".join(f"{f(p[i]):.1f}" for p in ticks) for f, i in ((x, 2), (y, 4)))
     out.append(f'<circle class="front" r="9" fill="{c["front"]}" stroke="{c["bg"]}" stroke-width="2"><animate attributeName="cx" values="{xs}" dur="14s" repeatCount="indefinite"/>'
                f'<animate attributeName="cy" values="{ys}" dur="14s" repeatCount="indefinite"/></circle>')
-    for lx, colour, text in ((56, c["soft"], "seismic signal, start assumed"), (346, c["observed"], "gauge rising"), (500, c["reported"], "camera"), (606, c["inferred"], "gauge stopped sending"), (836, c["front"], "estimated flood front")):
+    for lx, colour, text in ((56, c["soft"], "seismic signal, start assumed"), (346, c["observed"], "gauge rising"), (500, c["reported"], "camera"), (606, c["inferred"], "gauge stopped"), (836, c["front"], "estimated flood front")):
         out.append(f'<circle cx="{lx}" cy="604" r="6" fill="{colour}"/><text x="{lx + 13}" y="610" fill="{c["soft"]}" font-size="17">{text}</text>')
     return "".join(out) + "</svg>"
 
