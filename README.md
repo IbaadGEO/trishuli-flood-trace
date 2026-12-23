@@ -6,7 +6,7 @@
 
 [![Live map](https://img.shields.io/badge/live_map-trishuli--flood--trace.vercel.app-c8432b?style=flat-square)](https://trishuli-flood-trace.vercel.app) ![Data: public and cited](https://img.shields.io/badge/data-public_%26_cited-2f9e44?style=flat-square) [![Code: MIT](https://img.shields.io/badge/code-MIT-868e96?style=flat-square)](LICENSE)
 
-<a href="https://trishuli-flood-trace.vercel.app"><img src="docs/media/map_run.webp" width="100%" alt="3D map with the estimated flood front moving from the Lirung massif through the Lende Khola and Bhote Koshi gorges to Malekhu, with event captions"></a>
+<a href="https://trishuli-flood-trace.vercel.app"><img src="docs/media/map_run.webp" width="100%" alt="3D map in seven views, with the estimated flood front moving from the Lirung massif through the Lende Khola and Bhote Koshi gorges to Malekhu, with event captions"></a>
 
 <sub>Estimated flood front from the Lirung massif to Malekhu.</sub>
 
@@ -149,7 +149,7 @@ python -m http.server 5173 -d web
 
 Then open http://localhost:5173. Steps for rebuilding the data from the public inputs are in [METHODS.md](METHODS.md#reproducing). All sources, versions and licences are in [sources.csv](sources.csv).
 
-<sub>Before-and-after imagery: collapse source, EOxCloudless 2025 (10 m mosaic) and Planet Pelican, 29 Sep 2026; border and Timure, PlanetScope, 27 May 2026 and Planet Pelican, 1 Sep 2026; Syabrubesi, PlanetScope, 27 May 2026 and Vantor WorldView Legion, 7 Sep 2026; Bidur, Vantor WorldView Legion, 5 Feb 2026 and Vantor WorldView-2, 8 Sep 2026. Imagery © Planet Labs PBC (Crisis Response Program) and © Vantor (Open Data Program), CC BY-NC 4.0; EOxCloudless 2025 by EOX IT Services GmbH, CC BY-NC-SA 4.0. Cropped, warped and contrast-stretched. Scene IDs are in <a href="web/data/sites.json"><code>web/data/sites.json</code></a>. The figures are drawn by <a href="docs/descent_figure.py"><code>descent_figure.py</code></a> and <a href="docs/method_figure.py"><code>method_figure.py</code></a>.</sub>
+<sub>Before-and-after imagery: collapse source, EOxCloudless 2025 (10 m mosaic) and Planet Pelican, 29 Sep 2026; border and Timure, PlanetScope, 27 May 2026 and Planet Pelican, 1 Sep 2026; Syabrubesi, PlanetScope, 27 May 2026 and Vantor WorldView Legion, 7 Sep 2026; Bidur, Vantor WorldView Legion, 5 Feb 2026 and Vantor WorldView-2, 8 Sep 2026. Imagery © Planet Labs PBC (Crisis Response Program) and © Vantor (Open Data Program), CC BY-NC 4.0; EOxCloudless 2025 by EOX IT Services GmbH, CC BY-NC-SA 4.0. Cropped, warped and contrast-stretched. Scene IDs are in <a href="web/data/sites.json"><code>web/data/sites.json</code></a>. The figures are drawn by <a href="docs/descent_figure.py"><code>descent_figure.py</code></a> and <a href="docs/method_figure.py"><code>method_figure.py</code></a>, and the app images are recorded by <a href="docs/record_media.py"><code>record_media.py</code></a>.</sub>
 
 ## References
 
